@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Color system -- turf green, leather-ball red, scoreboard gold, on a cream pitch base */
+  --ink: #0b1f2a;
+  --ink-soft: #5b6b73;
+  --pitch-green: #1f7a4d;
+  --pitch-green-dark: #14563a;
+  --pitch-green-tint: #e5f2ea;
+  --ball-red: #b23a2e;
+  --ball-red-dark: #8f2c22;
+  --accent-gold: #e8a93a;
+  --accent-gold-dark: #c68a1f;
+  --cream: #f7f3e9;
+  --surface: #ffffff;
+  --line: #e6dfcd;
+  --line-soft: #eee8d8;
+  --shadow: 0 2px 10px rgba(11, 31, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 31, 42, 0.1);
+
+  --font-display: 'Teko', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin: 0 0 0.4em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: 2.6rem;
+}
+h2 {
+  font-size: 1.9rem;
+}
+h3 {
+  font-size: 1.5rem;
+}
+h4 {
+  font-size: 1.2rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em;
+  color: var(--ink-soft);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
