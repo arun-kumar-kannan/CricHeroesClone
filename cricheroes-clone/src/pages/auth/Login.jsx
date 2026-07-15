@@ -34,9 +34,10 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
-        <h1>Welcome back</h1>
-        <p className="auth-sub">Log in to score, follow, and manage your matches.</p>
+      <div className="auth-card" style={{ textAlign: 'center' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--primary)', color: '#fff', width: '48px', height: '48px', borderRadius: '12px', fontWeight: 'bold', fontSize: '1.2rem', marginBottom: '24px' }}>CH</div>
+        <h1 style={{ marginBottom: '8px' }}>Welcome back</h1>
+        <p className="auth-sub" style={{ color: 'var(--text-sec)', marginBottom: '32px' }}>Log in to score, follow, and manage your matches.</p>
 
         {error && <div className="form-error">{error}</div>}
 

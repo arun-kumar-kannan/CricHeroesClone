@@ -6,6 +6,8 @@ import { FixtureCard } from '../../components/cards/Cards';
 import EmptyState from '../../components/common/EmptyState';
 import { getDashboard } from '../../services/dashboardService';
 
+import { FaTrophy, FaUser, FaCalendarAlt, FaBullhorn, FaCheckCircle, FaTimesCircle, FaBell } from 'react-icons/fa';
+
 const roleLabels = {
   player: 'Player',
   teamManager: 'Team manager',
@@ -16,14 +18,14 @@ const roleLabels = {
 };
 
 const ICONS = {
-  Milestone: '🏆',
-  JoinRequest: '👤',
-  FixtureUpdated: '📅',
-  TournamentPublished: '📣',
-  TeamApplicationApproved: '✅',
-  TeamApplicationRejected: '❌',
-  JoinRequestApproved: '✅',
-  JoinRequestRejected: '❌',
+  Milestone: <FaTrophy />,
+  JoinRequest: <FaUser />,
+  FixtureUpdated: <FaCalendarAlt />,
+  TournamentPublished: <FaBullhorn />,
+  TeamApplicationApproved: <FaCheckCircle color="var(--success)" />,
+  TeamApplicationRejected: <FaTimesCircle color="var(--danger)" />,
+  JoinRequestApproved: <FaCheckCircle color="var(--success)" />,
+  JoinRequestRejected: <FaTimesCircle color="var(--danger)" />,
 };
 
 export default function Dashboard() {
@@ -317,7 +319,7 @@ function NotificationFeed({ items = [], icons = {} }) {
               <span className="notif-dot" />
               <div>
                 <p>{n.message}</p>
-                <span className="notif-time">{icons[n.type] || '🔔'} {new Date(n.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                <span className="notif-time">{icons[n.type] || <FaBell />} {new Date(n.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</span>
               </div>
             </li>
           ))}

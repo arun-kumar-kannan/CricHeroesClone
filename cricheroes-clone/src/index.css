@@ -1,30 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
-  /* Color system -- turf green, leather-ball red, scoreboard gold, on a cream pitch base */
-  --ink: #0b1f2a;
-  --ink-soft: #5b6b73;
-  --pitch-green: #1f7a4d;
-  --pitch-green-dark: #14563a;
-  --pitch-green-tint: #e5f2ea;
-  --ball-red: #b23a2e;
-  --ball-red-dark: #8f2c22;
-  --accent-gold: #e8a93a;
-  --accent-gold-dark: #c68a1f;
-  --cream: #f7f3e9;
-  --surface: #ffffff;
-  --line: #e6dfcd;
-  --line-soft: #eee8d8;
-  --shadow: 0 2px 10px rgba(11, 31, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(11, 31, 42, 0.1);
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --bg-color: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-sec: #F1F5F9;
+  --border: #E2E8F0;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --text-primary: #0F172A;
+  --text-sec: #64748B;
 
-  --font-display: 'Teko', 'Arial Narrow', sans-serif;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Legacy aliases for App.css */
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-sec);
+  --pitch-green: var(--primary);
+  --pitch-green-dark: var(--primary-hover);
+  --pitch-green-tint: var(--surface-sec);
+  --ball-red: var(--danger);
+  --ball-red-dark: #B91C1C;
+  --accent-gold: var(--warning);
+  --accent-gold-dark: #D97706;
+  --cream: var(--bg-color);
+  --line: var(--border);
+  --line-soft: var(--border);
+
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Space Mono', 'Courier New', monospace;
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
 * {
@@ -39,8 +52,8 @@ body {
 
 body {
   font-family: var(--font-body);
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--bg-color);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
 }
@@ -58,7 +71,7 @@ h5 {
   font-weight: 600;
   letter-spacing: 0.2px;
   margin: 0 0 0.4em;
-  color: var(--ink);
+  color: var(--text-primary);
   line-height: 1.05;
 }
 
@@ -79,7 +92,7 @@ h4 {
 
 p {
   margin: 0 0 1em;
-  color: var(--ink-soft);
+  color: var(--text-sec);
 }
 
 a {
@@ -108,7 +121,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-gold);
+  outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
 

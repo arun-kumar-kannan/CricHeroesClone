@@ -3,6 +3,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Avatar from '../common/Avatar';
 import SearchBar from '../common/SearchBar';
+import { FaTrophy, FaBell, FaCog, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa';
+import { MdDashboard, MdOutlineAdminPanelSettings } from 'react-icons/md';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -39,9 +41,9 @@ export default function Navbar() {
     <>
       <header className="navbar">
         <div className="navbar-inner">
-          <Link to="/" className="brand">
-            <span className="brand-mark">CH</span>
-            <span className="brand-name">CricHeroes<em>Clone</em></span>
+          <Link to="/dashboard" className="brand">
+            <span className="brand-mark" style={{ borderRadius: '8px' }}>CH</span>
+            <span className="brand-name" style={{ fontSize: '1.25rem' }}>CricHeroes<em>Clone</em></span>
           </Link>
 
           <div className="navbar-search">
@@ -49,29 +51,26 @@ export default function Navbar() {
           </div>
 
           <nav className="navbar-links">
-            <Link to="/tournaments">Tournaments</Link>
-            <Link to="/search">Search</Link>
-            {isAuthenticated ? (
+            <Link to="/tournaments" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <FaTrophy size={14} /> Tournaments
+            </Link>
+            {isAuthenticated && (
               <>
-                <Link to="/notifications" className="bell-link">
-                  🔔{unread > 0 && <span className="bell-badge">{unread}</span>}
+                <Link to="/notifications" className="bell-link" style={{ display: 'flex', alignItems: 'center', padding: '8px' }}>
+                  <FaBell size={18} />
+                  {unread > 0 && <span className="bell-badge">{unread}</span>}
                 </Link>
                 <div className="navbar-user" ref={dropdownRef} onClick={() => setMenuOpen((v) => !v)}>
-                  <Avatar name={user.name} size={34} />
+                  <Avatar name={user.name} size={36} />
                   {menuOpen && (
                     <div className="navbar-dropdown">
-                      <Link to="/dashboard">Dashboard</Link>
-                      <Link to="/settings">Settings</Link>
-                      {user.role === 'admin' && <Link to="/admin">Admin panel</Link>}
-                      <button onClick={async () => { await logout(); navigate('/'); }}>Log out</button>
+                      <Link to="/dashboard"><MdDashboard size={16} style={{marginRight: 8, verticalAlign: 'text-bottom'}} />Dashboard</Link>
+                      <Link to="/settings"><FaCog size={16} style={{marginRight: 8, verticalAlign: 'text-bottom'}} />Settings</Link>
+                      {user.role === 'admin' && <Link to="/admin"><MdOutlineAdminPanelSettings size={18} style={{marginRight: 8, verticalAlign: 'text-bottom'}} />Admin panel</Link>}
+                      <button onClick={async () => { await logout(); navigate('/'); }}><FaSignOutAlt size={16} style={{marginRight: 8, verticalAlign: 'text-bottom'}} />Log out</button>
                     </div>
                   )}
                 </div>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className="btn btn-ghost btn-sm">Log in</Link>
-                <Link to="/register" className="btn btn-primary btn-sm">Sign up</Link>
               </>
             )}
           </nav>
@@ -82,10 +81,9 @@ export default function Navbar() {
             onClick={() => setMobileNavOpen((v) => !v)}
             aria-label="Open navigation menu"
             aria-expanded={mobileNavOpen}
+            style={{ border: 'none', background: 'none', fontSize: '1.5rem', color: 'var(--text-sec)', cursor: 'pointer' }}
           >
-            <span className={`hamburger-line ${mobileNavOpen ? 'open' : ''}`} />
-            <span className={`hamburger-line ${mobileNavOpen ? 'open' : ''}`} />
-            <span className={`hamburger-line ${mobileNavOpen ? 'open' : ''}`} />
+            {mobileNavOpen ? <FaTimes /> : <FaBars />}
           </button>
         </div>
       </header>
@@ -96,11 +94,11 @@ export default function Navbar() {
       )}
       <div className={`mobile-nav-drawer ${mobileNavOpen ? 'open' : ''}`}>
         <div className="mobile-nav-header">
-          <Link to="/" className="brand" onClick={() => setMobileNavOpen(false)}>
-            <span className="brand-mark">CH</span>
+          <Link to="/dashboard" className="brand" onClick={() => setMobileNavOpen(false)}>
+            <span className="brand-mark" style={{ borderRadius: '8px' }}>CH</span>
             <span className="brand-name">CricHeroes<em>Clone</em></span>
           </Link>
-          <button className="mobile-nav-close" onClick={() => setMobileNavOpen(false)} aria-label="Close menu">✕</button>
+          <button className="mobile-nav-close" onClick={() => setMobileNavOpen(false)} aria-label="Close menu" style={{ border: 'none', background: 'none', fontSize: '1.5rem', color: 'var(--text-sec)' }}><FaTimes /></button>
         </div>
 
         <div className="mobile-nav-search">
@@ -108,28 +106,21 @@ export default function Navbar() {
         </div>
 
         <nav className="mobile-nav-links">
-          <Link to="/tournaments" className="mobile-nav-link">🏆 Tournaments</Link>
-          <Link to="/search" className="mobile-nav-link">🔍 Search</Link>
-          {isAuthenticated ? (
+          <Link to="/tournaments" className="mobile-nav-link" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><FaTrophy size={16}/> Tournaments</Link>
+          {isAuthenticated && (
             <>
-              <Link to="/dashboard" className="mobile-nav-link">⌂ Dashboard</Link>
-              <Link to="/notifications" className="mobile-nav-link">
-                🔔 Notifications {unread > 0 && <span className="bell-badge" style={{ position: 'static', marginLeft: 6 }}>{unread}</span>}
+              <Link to="/dashboard" className="mobile-nav-link" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><MdDashboard size={18}/> Dashboard</Link>
+              <Link to="/notifications" className="mobile-nav-link" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <FaBell size={16}/> Notifications {unread > 0 && <span className="bell-badge" style={{ position: 'static', marginLeft: 6 }}>{unread}</span>}
               </Link>
-              <Link to="/settings" className="mobile-nav-link">⚙ Settings</Link>
-              {user.role === 'admin' && <Link to="/admin" className="mobile-nav-link">🛡 Admin panel</Link>}
+              <Link to="/settings" className="mobile-nav-link" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><FaCog size={16}/> Settings</Link>
+              {user.role === 'admin' && <Link to="/admin" className="mobile-nav-link" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><MdOutlineAdminPanelSettings size={20}/> Admin panel</Link>}
               <div className="mobile-nav-divider" />
               <div className="mobile-nav-user">
-                <Avatar name={user.name} size={36} />
-                <span>{user.name}</span>
+                <Avatar name={user.name} size={40} />
+                <span style={{ fontWeight: 600 }}>{user.name}</span>
               </div>
-              <button className="mobile-nav-logout" onClick={async () => { await logout(); navigate('/'); setMobileNavOpen(false); }}>Log out</button>
-            </>
-          ) : (
-            <>
-              <div className="mobile-nav-divider" />
-              <Link to="/login" className="btn btn-outline btn-block" style={{ marginBottom: 10 }}>Log in</Link>
-              <Link to="/register" className="btn btn-primary btn-block">Sign up</Link>
+              <button className="mobile-nav-logout btn btn-outline btn-block" onClick={async () => { await logout(); navigate('/'); setMobileNavOpen(false); }} style={{ marginTop: '16px' }}>Log out</button>
             </>
           )}
         </nav>

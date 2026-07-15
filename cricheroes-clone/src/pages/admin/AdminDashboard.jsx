@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { getDashboard } from '../../services/dashboardService';
+import { FaUser, FaTrophy, FaFlag, FaChartLine } from 'react-icons/fa';
 
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
@@ -41,10 +42,10 @@ export default function AdminDashboard() {
       <div className="section">
         <div className="section-head"><h2>Quick links</h2></div>
         <div className="grid grid-4">
-          <Link to="/admin/users" className="card admin-quick-card">👤<span>Manage users</span></Link>
-          <Link to="/admin/tournaments" className="card admin-quick-card">🏆<span>Tournament oversight</span></Link>
-          <Link to="/admin/reports" className="card admin-quick-card">⚑<span>Moderation queue</span></Link>
-          <Link to="/admin/analytics" className="card admin-quick-card">▤<span>Analytics</span></Link>
+          <Link to="/admin/users" className="card admin-quick-card"><FaUser style={{ fontSize: '1.5rem', marginBottom: '8px' }} /><span>Manage users</span></Link>
+          <Link to="/admin/tournaments" className="card admin-quick-card"><FaTrophy style={{ fontSize: '1.5rem', marginBottom: '8px' }} /><span>Tournament oversight</span></Link>
+          <Link to="/admin/reports" className="card admin-quick-card"><FaFlag style={{ fontSize: '1.5rem', marginBottom: '8px' }} /><span>Moderation queue</span></Link>
+          <Link to="/admin/analytics" className="card admin-quick-card"><FaChartLine style={{ fontSize: '1.5rem', marginBottom: '8px' }} /><span>Analytics</span></Link>
         </div>
       </div>
     </DashboardLayout>

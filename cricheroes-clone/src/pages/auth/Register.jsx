@@ -39,9 +39,10 @@ export default function Register() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card auth-card-wide">
-        <h1>Create your account</h1>
-        <p className="auth-sub">Pick the role that matches how you'll use the platform.</p>
+      <div className="auth-card auth-card-wide" style={{ textAlign: 'center' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--primary)', color: '#fff', width: '48px', height: '48px', borderRadius: '12px', fontWeight: 'bold', fontSize: '1.2rem', marginBottom: '24px' }}>CH</div>
+        <h1 style={{ marginBottom: '8px' }}>Create your account</h1>
+        <p className="auth-sub" style={{ color: 'var(--text-sec)', marginBottom: '32px' }}>Pick the role that matches how you'll use the platform.</p>
 
         {error && <div className="form-error">{error}</div>}
 

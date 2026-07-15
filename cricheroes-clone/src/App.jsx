@@ -48,11 +48,16 @@ import './App.css';
 
 function Shell() {
   const location = useLocation();
-  const bare = location.pathname.startsWith('/matches/') && location.pathname.endsWith('/score');
+  const path = location.pathname;
+  const isBare = path.startsWith('/matches/') && path.endsWith('/score');
+  const isAuth = ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email'].some(p => path.startsWith(p));
+  const isLanding = path === '/';
+
+  const showNavbar = !isBare && !isAuth && !isLanding;
 
   return (
     <div className="app-shell">
-      {!bare && <Navbar />}
+      {showNavbar && <Navbar />}
       <div className="app-body">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -121,7 +126,6 @@ function Shell() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
-      {!bare && <Footer />}
     </div>
   );
 }

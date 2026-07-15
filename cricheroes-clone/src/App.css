@@ -710,7 +710,7 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  background: linear-gradient(180deg, var(--cream), #f0ead9);
+  background: var(--bg-color);
 }
 .auth-card {
   background: var(--surface);

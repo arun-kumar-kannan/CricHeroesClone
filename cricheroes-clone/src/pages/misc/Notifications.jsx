@@ -2,15 +2,17 @@ import { useState, useEffect } from 'react';
 import { getNotifications, markRead, markAllRead } from '../../services/notificationService';
 import EmptyState from '../../components/common/EmptyState';
 
+import { FaTrophy, FaUser, FaCalendarAlt, FaBullhorn, FaCheckCircle, FaTimesCircle, FaBell } from 'react-icons/fa';
+
 const ICONS = {
-  Milestone: '🏆',
-  JoinRequest: '👤',
-  FixtureUpdated: '📅',
-  TournamentPublished: '📣',
-  TeamApplicationApproved: '✅',
-  TeamApplicationRejected: '❌',
-  JoinRequestApproved: '✅',
-  JoinRequestRejected: '❌',
+  Milestone: <FaTrophy />,
+  JoinRequest: <FaUser />,
+  FixtureUpdated: <FaCalendarAlt />,
+  TournamentPublished: <FaBullhorn />,
+  TeamApplicationApproved: <FaCheckCircle color="var(--success)" />,
+  TeamApplicationRejected: <FaTimesCircle color="var(--danger)" />,
+  JoinRequestApproved: <FaCheckCircle color="var(--success)" />,
+  JoinRequestRejected: <FaTimesCircle color="var(--danger)" />,
 };
 
 export default function Notifications() {
@@ -74,7 +76,7 @@ export default function Notifications() {
         <ul className="notification-list">
           {items.map((n) => (
             <li key={n._id} className={n.isRead ? '' : 'unread'} onClick={() => !n.isRead && handleMarkRead(n._id)}>
-              <span className="notif-icon">{ICONS[n.type] || '🔔'}</span>
+              <span className="notif-icon">{ICONS[n.type] || <FaBell />}</span>
               <div>
                 <p>{n.message}</p>
                 <span className="notif-time">
