@@ -14,13 +14,27 @@
 .app-body {
   flex: 1;
 }
-.container {
-  max-width: 1160px;
+/* Unified Shared Layout Container */
+.container,
+.navbar-inner,
+.dashboard-shell,
+.site-footer-inner,
+.home > .section,
+.hero {
+  width: 100%;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+}
+
+.container {
+  padding-top: 32px;
+  padding-bottom: 64px;
 }
 .container.narrow {
-  max-width: 560px;
+  max-width: 768px;
 }
 
 .section {
@@ -138,9 +152,6 @@
   z-index: 40;
 }
 .navbar-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 24px;
   height: 64px;
   display: flex;
   align-items: center;
@@ -600,14 +611,12 @@
 
 /* ---------- Home / hero ---------- */
 .home > .section {
-  max-width: 1160px;
-  margin: 40px auto;
-  padding: 0 24px;
+  margin-top: 40px;
+  margin-bottom: 40px;
 }
 .hero {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 56px 24px;
+  padding-top: 56px;
+  padding-bottom: 56px;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 40px;
@@ -624,11 +633,11 @@
 }
 .hero-copy h1 {
   font-size: 3.1rem;
-  max-width: 620px;
+  max-width: 800px;
 }
 .hero-copy p {
   font-size: 1.05rem;
-  max-width: 520px;
+  max-width: 700px;
 }
 .hero-actions {
   display: flex;
@@ -719,10 +728,10 @@
   box-shadow: var(--shadow-md);
   padding: 40px;
   width: 100%;
-  max-width: 400px;
+  max-width: 500px;
 }
 .auth-card-wide {
-  max-width: 480px;
+  max-width: 600px;
 }
 .auth-sub {
   margin-bottom: 24px;
@@ -862,8 +871,6 @@
 /* ---------- Dashboard shell ---------- */
 .dashboard-shell {
   display: flex;
-  max-width: 1160px;
-  margin: 0 auto;
   align-items: flex-start;
 }
 .sidebar {
@@ -1528,9 +1535,8 @@
   margin-top: 60px;
 }
 .site-footer-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 48px 24px 24px;
+  padding-top: 48px;
+  padding-bottom: 24px;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 40px;
@@ -1714,6 +1720,72 @@
   margin-bottom: 16px;
 }
 
+/* ---------- Landing Page Responsive ---------- */
+.landing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.landing-hero {
+  text-align: center;
+  padding: 100px 32px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.landing-hero-title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+.landing-hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-sec);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+.landing-hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.landing-features {
+  padding: 80px 32px;
+  background: var(--surface);
+  box-sizing: border-box;
+}
+.landing-features-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+.landing-cta {
+  padding: 100px 32px;
+  text-align: center;
+  background: var(--bg-color);
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.landing-cta-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
 /* ============================================================
    Responsive
    ============================================================ */
@@ -1791,6 +1863,45 @@
 
 /* ---- Mobile (≤ 767px) ---- */
 @media (max-width: 767px) {
+  /* Landing Page Overrides */
+  .landing-header {
+    padding: 16px;
+  }
+  .landing-hero, .landing-cta {
+    padding: 60px 16px;
+  }
+  .landing-hero-title {
+    font-size: 2.5rem;
+  }
+  .landing-hero-subtitle {
+    font-size: 1.1rem;
+  }
+  .landing-hero-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .landing-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .landing-features {
+    padding: 60px 16px;
+  }
+  .landing-features-title, .landing-cta-title {
+    font-size: 2rem;
+  }
+
+  /* Unified wrapper mobile padding */
+  .container,
+  .navbar-inner,
+  .dashboard-shell,
+  .site-footer-inner,
+  .home > .section,
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   /* Navbar */
   .navbar-search {
     display: none;

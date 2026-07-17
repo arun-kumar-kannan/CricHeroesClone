@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div className="landing-page" style={{ background: 'var(--bg-color)', minHeight: '100vh', color: 'var(--text-primary)', fontFamily: 'var(--font-body)' }}>
       {/* Minimal Header */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '24px 48px', maxWidth: '1200px', margin: '0 auto' }}>
+      <header className="landing-header">
         <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span className="brand-mark" style={{ background: 'var(--primary)', color: '#fff', padding: '8px', borderRadius: '8px', fontWeight: 'bold' }}>CH</span>
           <span className="brand-name" style={{ fontSize: '1.4rem', fontWeight: 700 }}>CricHeroes<em>Clone</em></span>
@@ -18,17 +18,17 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section style={{ textAlign: 'center', padding: '100px 20px', maxWidth: '900px', margin: '0 auto' }}>
+      <section className="landing-hero">
         <div style={{ display: 'inline-block', padding: '6px 16px', background: 'var(--surface-sec)', color: 'var(--primary)', borderRadius: '99px', fontSize: '0.85rem', fontWeight: 600, marginBottom: '24px' }}>
           ✨ The new standard for cricket tournament management
         </div>
-        <h1 style={{ fontSize: '4.5rem', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '24px', color: 'var(--text-primary)' }}>
+        <h1 className="landing-hero-title">
           Manage your cricket leagues with precision.
         </h1>
-        <p style={{ fontSize: '1.25rem', color: 'var(--text-sec)', maxWidth: '600px', margin: '0 auto 40px', lineHeight: 1.6 }}>
+        <p className="landing-hero-subtitle">
           Run your box-cricket league or turf tournament the way it deserves: real fixtures, a live points table, and a scorer console built for modern teams.
         </p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
+        <div className="landing-hero-actions">
           <Link to="/register" className="btn btn-primary" style={{ padding: '14px 32px', fontSize: '1.1rem', borderRadius: '99px', boxShadow: '0 4px 14px 0 rgba(37,99,235,0.39)' }}>
             Start for free
           </Link>
@@ -39,9 +39,9 @@ export default function Home() {
       </section>
 
       {/* Key Features */}
-      <section style={{ padding: '80px 20px', background: 'var(--surface)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '60px', fontWeight: 700 }}>Built for every role on the pitch</h2>
+      <section className="landing-features">
+        <div style={{ width: '100%', maxWidth: '1600px', margin: '0 auto' }}>
+          <h2 className="landing-features-title">Built for every role on the pitch</h2>
           
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '40px' }}>
             <FeatureCard 
@@ -69,8 +69,8 @@ export default function Home() {
       </section>
 
       {/* CTA Footer-ish section for Landing */}
-      <section style={{ padding: '100px 20px', textAlign: 'center', background: 'var(--bg-color)' }}>
-        <h2 style={{ fontSize: '3rem', fontWeight: 700, marginBottom: '24px' }}>Ready to step up to the crease?</h2>
+      <section className="landing-cta">
+        <h2 className="landing-cta-title">Ready to step up to the crease?</h2>
         <p style={{ fontSize: '1.2rem', color: 'var(--text-sec)', marginBottom: '40px' }}>Join thousands of players and organizers already using CricHeroes Clone.</p>
         <Link to="/register" className="btn btn-primary" style={{ padding: '16px 40px', fontSize: '1.2rem', borderRadius: '99px', boxShadow: '0 4px 14px 0 rgba(37,99,235,0.39)' }}>
           Create an account
